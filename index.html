@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conteiner Beer - Cardápio Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #FF8C00;
+            --secondary: #121212;
+            --accent: #FFD700;
+            --light: #F8F8F8;
+            --text: #E0E0E0;
+            --dark: #1E1E1E;
+            --admin: #4A148C;
+            --success: #4CAF50;
+            --danger: #F44336;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--secondary);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255,140,0,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(255,215,0,0.1) 0%, transparent 50%);
+            background-attachment: fixed;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--dark) 100%);
+            color: var(--primary);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--primary);
+            box-shadow: 0 4px 30px rgba(255, 140, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle, rgba(255,215,0,0.1) 0%, transparent 70%),
+                linear-gradient(45deg, transparent 48%, var(--primary) 49%, var(--primary) 51%, transparent 52%);
+            background-size: 30px 30px;
+            opacity: 0.1;
+            transform: rotate(15deg);
+            animation: shine 5s linear infinite;
+        }
+        
+        @keyframes shine {
+            from { transform: rotate(15deg) translateX(-30px); }
+            to { transform: rotate(15deg) translateX(0); }
+        }
+        
+        .logo {
+            font-family: 'Bebas Neue', cursive;
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            position: relative;
+            display: inline-block;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+        }
+        
+        .logo::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--accent), transparent);
+            border-radius: 100%;
+        }
+        
+        .tagline {
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            margin-bottom: 0;
+            color: var(--accent);
+            font-weight: 600;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .menu-category {
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .category-title {
+            color: var(--accent);
+            font-family: 'Bebas Neue', cursive;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .category-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+            border-radius: 2px;
+        }
+        
+        .menu-items {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        
+        .menu-item {
+            background: linear-gradient(145deg, #252525, #1a1a1a);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            border-left: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(255, 140, 0, 0.2);
+            border-left: 3px solid var(--primary);
+        }
+        
+        .menu-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,140,0,0.1) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .menu-item:hover::before {
+            opacity: 1;
+        }
+        
+        .item-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--primary);
+            position: relative;
+            display: inline-block;
+        }
+        
+        .item-name::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .item-description {
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            color: #AAAAAA;
+            line-height: 1.6;
+        }
+        
+        .item-price {
+            font-weight: 700;
+            color: var(--accent);
+            font-size: 1.3rem;
+            display: inline-block;
+            padding: 5px 15px;
+            background: rgba(255, 215, 0, 0.1);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .beer-size {
+            display: inline-block;
+            margin-left: 10px;
+            font-size: 0.8rem;
+            background: rgba(255, 140, 0, 0.2);
+            padding: 2px 8px;
+            border-radius: 10px;
+            color: var(--primary);
+        }
+        
+        footer {
+            background: linear-gradient(180deg, transparent, rgba(0,0,0,0.8));
+            text-align: center;
+            padding: 40px 20px 20px;
+            margin-top: 80px;
+            position: relative;
+        }
+        
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+        }
+        
+        .social-links {
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            margin: 0 10px;
+            width: 40px;
+            height: 40px;
+            background-color: var(--dark);
+            border-radius: 50%;
+            line-height: 40px;
+            color: var(--accent);
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+            color: var(--secondary);
+            transform: translateY(-3px);
+        }
+        
+        /* Botão de Música Atualizado */
+        .music-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--primary);
+            color: var(--secondary);
+            border: none;
+            border-radius: 30px;
+            padding: 12px 20px;
+            font-family: 'Bebas Neue', cursive;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(255, 140, 0, 0.5);
+            z-index: 100;
+            cursor: pointer;
+            animation: float 3s ease-in-out infinite;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .music-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(255, 140, 0, 0.7);
+        }
+        
+        .music-button::before {
+            content: "🎵";
+            margin-right: 8px;
+            font-size: 1.5rem;
+        }
+        
+        .admin-panel {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+        }
+        
+        .admin-btn {
+            background-color: var(--admin);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        
+        .admin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        .admin-content {
+            background-color: var(--dark);
+            margin: 50px auto;
+            padding: 30px;
+            width: 80%;
+            max-width: 800px;
+            border-radius: 10px;
+            border: 2px solid var(--primary);
+        }
+        
+        .admin-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #444;
+            background-color: #333;
+            color: white;
+        }
+        
+        .form-actions {
+            grid-column: span 2;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            border: none;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--secondary);
+        }
+        
+        .btn-primary:hover {
+            background-color: #FF9E00;
+        }
+        
+        .btn-secondary {
+            background-color: #666;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #777;
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #E53935;
+        }
+        
+        .items-list {
+            margin-top: 30px;
+        }
+        
+        .item-card {
+            background-color: #333;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .item-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .item-actions button {
+            padding: 5px 10px;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .search-bar {
+            margin-bottom: 20px;
+        }
+        
+        .search-bar input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #444;
+            background-color: #333;
+            color: white;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 25px;
+            border-radius: 5px;
+            background-color: var(--success);
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 3000;
+            display: none;
+        }
+        
+        .login-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 3000;
+        }
+        
+        .login-content {
+            background-color: var(--dark);
+            margin: 100px auto;
+            padding: 30px;
+            width: 90%;
+            max-width: 400px;
+            border-radius: 10px;
+            border: 2px solid var(--primary);
+            text-align: center;
+        }
+        
+        .login-content h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .login-form input {
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #444;
+            background-color: #333;
+            color: white;
+        }
+        
+        .login-form button {
+            padding: 10px;
+            border-radius: 5px;
+            background-color: var(--primary);
+            color: var(--secondary);
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        .login-error {
+            color: var(--danger);
+            margin-top: 10px;
+            display: none;
+        }
+        
+        /* Estilos para itens indisponíveis */
+        .unavailable-item {
+            position: relative;
+            opacity: 0.7;
+        }
+        
+        .unavailable-item::after {
+            content: "INDISPONÍVEL";
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--danger);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .unavailable-checkbox {
+            margin-left: 15px;
+        }
+        
+        .unavailable-checkbox label {
+            display: inline-flex;
+            align-items: center;
+            cursor: pointer;
+        }
+        
+        .unavailable-checkbox input {
+            margin-right: 5px;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 3rem;
+            }
+            
+            .menu-items {
+                grid-template-columns: 1fr;
+            }
+            
+            .admin-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                grid-column: span 1;
+            }
+            
+            .item-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .item-actions {
+                margin-top: 10px;
+                width: 100%;
+                justify-content: flex-end;
+            }
+            
+            .music-button {
+                font-size: 1rem;
+                padding: 10px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Modal de Login -->
+    <div class="login-modal" id="loginModal">
+        <div class="login-content">
+            <h2>Acesso Administrativo</h2>
+            <div class="login-form">
+                <input type="password" id="adminPassword" placeholder="Digite a senha de administrador">
+                <button id="loginBtn">Acessar</button>
+                <div class="login-error" id="loginError">Senha incorreta!</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-panel">
+        <button class="admin-btn" id="adminBtn">Área Admin</button>
+    </div>
+
+    <div class="admin-modal" id="adminModal">
+        <div class="admin-content">
+            <h2 style="color: var(--primary); margin-bottom: 20px;">Painel Administrativo</h2>
+            
+            <div class="admin-tabs">
+                <button class="btn btn-primary" id="addProductBtn">Adicionar Produto</button>
+                <button class="btn btn-secondary" id="manageProductsBtn">Gerenciar Produtos</button>
+            </div>
+            
+            <div id="addProductForm" class="admin-form" style="display: block;">
+                <input type="hidden" id="productId">
+                
+                <div class="form-group">
+                    <label for="productCategory">Categoria:</label>
+                    <select id="productCategory">
+                        <option value="cervejas-1l">Cervejas 1 Litro</option>
+                        <option value="cervejas-600ml">Cervejas 600ml</option>
+                        <option value="longneck">Long Neck</option>
+                        <option value="cervejas-300ml">Cervejas 300ml</option>
+                        <option value="refrigerantes">Refrigerantes</option>
+                        <option value="aguas">Águas</option>
+                        <option value="energeticos">Energéticos</option>
+                        <option value="petiscos">Petiscos</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productName">Nome do Produto:</label>
+                    <input type="text" id="productName" placeholder="Ex: Skol 1L">
+                </div>
+                
+                <div class="form-group">
+                    <label for="productDescription">Descrição:</label>
+                    <textarea id="productDescription" rows="3" placeholder="Descrição do produto"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="productPrice">Preço (R$):</label>
+                    <input type="number" id="productPrice" step="0.01" placeholder="Ex: 12.00">
+                </div>
+                
+                <div class="form-group">
+                    <label for="productSize">Tamanho/Medida:</label>
+                    <input type="text" id="productSize" placeholder="Ex: 1L, 600ml, etc (opcional)">
+                </div>
+                
+                <div class="form-group unavailable-checkbox">
+                    <label>
+                        <input type="checkbox" id="productAvailable" checked> Disponível no cardápio
+                    </label>
+                </div>
+                
+                <div class="form-actions">
+                    <button class="btn btn-secondary" id="cancelAddBtn">Cancelar</button>
+                    <button class="btn btn-success" id="saveProductBtn">Salvar Produto</button>
+                </div>
+            </div>
+            
+            <div id="manageProductsSection" class="items-list" style="display: none;">
+                <div class="search-bar">
+                    <input type="text" id="productSearch" placeholder="Buscar produtos...">
+                </div>
+                <h3>Produtos Cadastrados</h3>
+                <div id="productsList">
+                    <!-- Lista de produtos será gerada dinamicamente via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <header>
+        <div class="logo">CONTEINER BEER</div>
+        <div class="tagline">CERVEJAS GELADAS • PETISCOS IMPERDÍVEIS</div>
+    </header>
+    
+    <div class="container" id="menuContainer">
+        <!-- O conteúdo do cardápio será gerado dinamicamente via JavaScript -->
+    </div>
+    
+    <footer>
+        <div class="social-links">
+            <a href="#" title="Instagram">📸</a>
+            <a href="#" title="Facebook">👍</a>
+            <a href="#" title="WhatsApp">💬</a>
+        </div>
+        <p>📍 Rua da Cerveja Gelada, 123 - Centro - Cidade/ES</p>
+        <p>🕒 Terça a Quinta: 17h - 23h | Sexta e Sábado: 17h - 00h | Domingo: 16h - 22h</p>
+        <p>📞 (27) 99999-9999 | ✉ contato@conteinerbeer.com.br</p>
+    </footer>
+    
+    <!-- Botão de Música Atualizado -->
+    <a href="http://conteinermusicbox.ddns.net:3000/" class="music-button" target="_blank">ESCOLHA SUA MÚSICA AQUI</a>
+
+    <script>
+        // Banco de dados inicial com campo 'available'
+        let products = [
+            // Cervejas 1L
+            { id: 1, category: 'cervejas-1l', name: 'SKOL', description: 'A cerveja que desce redondo, refrescante e de sabor suave.', price: 12.00, size: '1L', available: true },
+            { id: 2, category: 'cervejas-1l', name: 'BRAHMA', description: 'Tradicional e bem brasileira, com sabor marcante e refrescante.', price: 12.00, size: '1L', available: true },
+            { id: 3, category: 'cervejas-1l', name: 'ANTARCTICA', description: 'Cerveja puro malte com sabor equilibrado e refrescante.', price: 13.00, size: '1L', available: true },
+            { id: 4, category: 'cervejas-1l', name: 'ORIGINAL', description: 'Cerveja premium com sabor encorpado e aroma marcante.', price: 14.00, size: '1L', available: true },
+            { id: 5, category: 'cervejas-1l', name: 'BUDWEISER', description: 'A cerveja americana mais famosa do mundo, leve e refrescante.', price: 15.00, size: '1L', available: true },
+            
+            // Cervejas 600ml
+            { id: 6, category: 'cervejas-600ml', name: 'SKOL', description: 'A cerveja que desce redondo no tamanho ideal para acompanhar bons momentos.', price: 8.00, size: '600ml', available: true },
+            { id: 7, category: 'cervejas-600ml', name: 'BRAHMA', description: 'O sabor tradicional da Brahma na medida certa.', price: 8.00, size: '600ml', available: true },
+            { id: 8, category: 'cervejas-600ml', name: 'HEINEKEN', description: 'Cerveja importada com sabor característico e refrescante.', price: 10.00, size: '600ml', available: true },
+            { id: 9, category: 'cervejas-600ml', name: 'ORIGINAL', description: 'Sabor premium em uma medida equilibrada.', price: 9.00, size: '600ml', available: true },
+            
+            // Long Neck
+            { id: 10, category: 'longneck', name: 'HEINEKEN', description: 'Garrafa long neck da famosa cerveja holandesa.', price: 12.00, size: '355ml', available: true },
+            
+            // Cervejas 300ml
+            { id: 11, category: 'cervejas-300ml', name: 'SKOL', description: 'O tradicional sabor da Skol na medida para quem quer beber menos.', price: 5.00, size: '300ml', available: true },
+            { id: 12, category: 'cervejas-300ml', name: 'BRAHMA', description: 'A Brahma que você conhece, no tamanho ideal para qualquer hora.', price: 5.00, size: '300ml', available: true },
+            { id: 13, category: 'cervejas-300ml', name: 'ANTARCTICA', description: 'Refrescante e puro malte, no copo de 300ml.', price: 6.00, size: '300ml', available: true },
+            { id: 14, category: 'cervejas-300ml', name: 'ORIGINAL', description: 'Sabor premium em uma dose menor.', price: 6.00, size: '300ml', available: true },
+            { id: 15, category: 'cervejas-300ml', name: 'BUDWEISER', description: 'A famosa cerveja americana no copo de 300ml.', price: 7.00, size: '300ml', available: true },
+            
+            // Refrigerantes
+            { id: 16, category: 'refrigerantes', name: 'COCA-COLA', description: 'O refrigerante mais famoso do mundo no tamanho ideal', price: 6.00, size: '350ml', available: true },
+            { id: 17, category: 'refrigerantes', name: 'FANTA LARANJA', description: 'Refrigerante sabor laranja refrescante', price: 6.00, size: '350ml', available: true },
+            { id: 18, category: 'refrigerantes', name: 'FANTA UVA', description: 'Refrigerante sabor uva com toque especial', price: 6.00, size: '350ml', available: true },
+            { id: 19, category: 'refrigerantes', name: 'GUARANÁ ANTARCTICA', description: 'O tradicional guaraná brasileiro', price: 6.00, size: '350ml', available: true },
+            
+            // Águas
+            { id: 20, category: 'aguas', name: 'ÁGUA MINERAL', description: 'Água mineral sem gás', price: 4.00, size: '500ml', available: true },
+            { id: 21, category: 'aguas', name: 'ÁGUA MINERAL COM GÁS', description: 'Água mineral gaseificada', price: 5.00, size: '500ml', available: true },
+            
+            // Energéticos
+            { id: 22, category: 'energeticos', name: 'RED BULL', description: 'Energético original que dá asas', price: 12.00, size: '269ml', available: true },
+            { id: 23, category: 'energeticos', name: 'BLUE RAY', description: 'Energético com sabor único', price: 10.00, size: '269ml', available: true },
+            
+            // Petiscos
+            { id: 24, category: 'petiscos', name: 'BATATA FRITA', description: 'Porção de batata frita crocante, temperada e dourada', price: 22.00, available: true },
+            { id: 25, category: 'petiscos', name: 'COXINHA DA ASA', description: 'Deliciosa coxinha feita com sobrecoxa de frango desfiada', price: 28.00, available: true },
+            { id: 26, category: 'petiscos', name: 'CALABRESA ACEBOLADA', description: 'Rodelas de calabresa com cebola frita no ponto perfeito', price: 26.00, available: true },
+            { id: 27, category: 'petiscos', name: 'SALAME', description: 'Fatias de salame italiano servidas com pão de alho', price: 32.00, available: true },
+            { id: 28, category: 'petiscos', name: 'OVO DE CODORNA', description: 'Ovos de codorna fritos ou cozidos, temperados com sal e pimenta', price: 18.00, available: true },
+            { id: 29, category: 'petiscos', name: 'PORÇÃO DE SAL E LIMÃO', description: 'Mix de batata palha, bacon crocante e queijo ralado com limão', price: 24.00, available: true }
+        ];
+
+        const STORAGE_KEY = 'conteinerBeerMenuData';
+        const PASSWORD_KEY = 'conteinerBeerAdminPassword';
+
+        const elements = {
+            loginModal: document.getElementById('loginModal'),
+            adminPassword: document.getElementById('adminPassword'),
+            loginBtn: document.getElementById('loginBtn'),
+            loginError: document.getElementById('loginError'),
+            adminBtn: document.getElementById('adminBtn'),
+            adminModal: document.getElementById('adminModal'),
+            cancelAddBtn: document.getElementById('cancelAddBtn'),
+            addProductBtn: document.getElementById('addProductBtn'),
+            manageProductsBtn: document.getElementById('manageProductsBtn'),
+            addProductForm: document.getElementById('addProductForm'),
+            manageProductsSection: document.getElementById('manageProductsSection'),
+            productForm: document.getElementById('productCategory'),
+            productId: document.getElementById('productId'),
+            productName: document.getElementById('productName'),
+            productDescription: document.getElementById('productDescription'),
+            productPrice: document.getElementById('productPrice'),
+            productSize: document.getElementById('productSize'),
+            productAvailable: document.getElementById('productAvailable'),
+            saveProductBtn: document.getElementById('saveProductBtn'),
+            productsList: document.getElementById('productsList'),
+            productSearch: document.getElementById('productSearch'),
+            menuContainer: document.getElementById('menuContainer'),
+            notification: document.getElementById('notification')
+        };
+
+        const categories = {
+            'cervejas-1l': 'CERVEJAS 1 LITRO',
+            'cervejas-600ml': 'CERVEJAS 600ML',
+            'longneck': 'LONG NECK',
+            'cervejas-300ml': 'CERVEJAS 300ML',
+            'refrigerantes': 'REFRIGERANTES 350ML',
+            'aguas': 'ÁGUAS',
+            'energeticos': 'ENERGÉTICOS',
+            'petiscos': 'PETISCOS E TIRA GOSTOS'
+        };
+
+        let currentState = {
+            editingId: null,
+            isEditing: false,
+            isAuthenticated: false
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadFromLocalStorage();
+            renderMenu();
+            setupEventListeners();
+            
+            if (!localStorage.getItem(PASSWORD_KEY)) {
+                localStorage.setItem(PASSWORD_KEY, 'admin123');
+            }
+        });
+
+        function loadFromLocalStorage() {
+            const savedData = localStorage.getItem(STORAGE_KEY);
+            if (savedData) {
+                try {
+                    const parsedData = JSON.parse(savedData);
+                    if (Array.isArray(parsedData)) {
+                        products = parsedData;
+                    }
+                } catch (e) {
+                    console.error('Erro ao carregar dados do localStorage:', e);
+                }
+            }
+        }
+
+        function saveToLocalStorage() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(products));
+        }
+
+        function setupEventListeners() {
+            elements.loginBtn.addEventListener('click', checkLogin);
+            elements.adminPassword.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') checkLogin();
+            });
+            
+            elements.adminBtn.addEventListener('click', () => {
+                if (currentState.isAuthenticated) {
+                    toggleAdminModal();
+                } else {
+                    showLoginModal();
+                }
+            });
+            
+            elements.cancelAddBtn.addEventListener('click', closeAdminModal);
+            elements.addProductBtn.addEventListener('click', showAddProductForm);
+            elements.manageProductsBtn.addEventListener('click', showManageProducts);
+            elements.saveProductBtn.addEventListener('click', saveProduct);
+            elements.productSearch.addEventListener('input', filterProducts);
+
+            window.addEventListener('click', (event) => {
+                if (event.target === elements.adminModal) {
+                    closeAdminModal();
+                }
+                if (event.target === elements.loginModal) {
+                    closeLoginModal();
+                }
+            });
+        }
+
+        function showLoginModal() {
+            elements.loginModal.style.display = 'block';
+            elements.adminPassword.value = '';
+            elements.loginError.style.display = 'none';
+        }
+
+        function closeLoginModal() {
+            elements.loginModal.style.display = 'none';
+        }
+
+        function checkLogin() {
+            const password = elements.adminPassword.value;
+            const savedPassword = localStorage.getItem(PASSWORD_KEY);
+            
+            if (password === savedPassword) {
+                currentState.isAuthenticated = true;
+                closeLoginModal();
+                toggleAdminModal();
+            } else {
+                elements.loginError.style.display = 'block';
+                elements.adminPassword.value = '';
+            }
+        }
+
+        function toggleAdminModal() {
+            if (!currentState.isAuthenticated) {
+                showLoginModal();
+                return;
+            }
+            
+            elements.adminModal.style.display = elements.adminModal.style.display === 'block' ? 'none' : 'block';
+            if (elements.adminModal.style.display === 'block') {
+                showManageProducts();
+            }
+        }
+
+        function closeAdminModal() {
+            elements.adminModal.style.display = 'none';
+            resetForm();
+        }
+
+        function showAddProductForm() {
+            elements.addProductForm.style.display = 'block';
+            elements.manageProductsSection.style.display = 'none';
+            resetForm();
+        }
+
+        function showManageProducts() {
+            elements.addProductForm.style.display = 'none';
+            elements.manageProductsSection.style.display = 'block';
+            renderProductsList();
+        }
+
+        function filterProducts() {
+            const searchTerm = elements.productSearch.value.toLowerCase();
+            const productCards = document.querySelectorAll('.item-card');
+            
+            productCards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(searchTerm) ? 'flex' : 'none';
+            });
+        }
+
+        function saveProduct() {
+            if (!currentState.isAuthenticated) {
+                showNotification('Acesso não autorizado', 'error');
+                return;
+            }
+            
+            const product = {
+                id: currentState.isEditing ? currentState.editingId : generateId(),
+                category: elements.productForm.value,
+                name: elements.productName.value.trim(),
+                description: elements.productDescription.value.trim(),
+                price: parseFloat(elements.productPrice.value),
+                size: elements.productSize.value.trim(),
+                available: elements.productAvailable.checked
+            };
+
+            if (!validateProduct(product)) return;
+
+            if (currentState.isEditing) {
+                const index = products.findIndex(p => p.id === currentState.editingId);
+                if (index !== -1) {
+                    products[index] = product;
+                    showNotification('Produto atualizado com sucesso!');
+                }
+            } else {
+                products.push(product);
+                showNotification('Produto adicionado com sucesso!');
+            }
+
+            saveToLocalStorage();
+            renderMenu();
+            renderProductsList();
+            resetForm();
+            showManageProducts();
+        }
+
+        function validateProduct(product) {
+            if (!product.name) {
+                showNotification('Por favor, insira o nome do produto', 'error');
+                return false;
+            }
+
+            if (isNaN(product.price) || product.price <= 0) {
+                showNotification('Por favor, insira um preço válido', 'error');
+                return false;
+            }
+
+            return true;
+        }
+
+        function generateId() {
+            return products.length > 0 ? Math.max(...products.map(p => p.id)) + 1 : 1;
+        }
+
+        function editProduct(id) {
+            if (!currentState.isAuthenticated) {
+                showNotification('Acesso não autorizado', 'error');
+                return;
+            }
+            
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            currentState.editingId = id;
+            currentState.isEditing = true;
+
+            elements.productForm.value = product.category;
+            elements.productName.value = product.name;
+            elements.productDescription.value = product.description;
+            elements.productPrice.value = product.price;
+            elements.productSize.value = product.size || '';
+            elements.productAvailable.checked = product.available !== false;
+            elements.productId.value = id;
+            elements.saveProductBtn.textContent = 'Atualizar Produto';
+
+            elements.addProductForm.style.display = 'block';
+            elements.manageProductsSection.style.display = 'none';
+        }
+
+        function deleteProduct(id) {
+            if (!currentState.isAuthenticated) {
+                showNotification('Acesso não autorizado', 'error');
+                return;
+            }
+            
+            if (confirm('Tem certeza que deseja excluir este produto?')) {
+                products = products.filter(p => p.id !== id);
+                saveToLocalStorage();
+                renderMenu();
+                renderProductsList();
+                showNotification('Produto excluído com sucesso!');
+            }
+        }
+
+        function resetForm() {
+            elements.productForm.value = 'cervejas-1l';
+            elements.productName.value = '';
+            elements.productDescription.value = '';
+            elements.productPrice.value = '';
+            elements.productSize.value = '';
+            elements.productAvailable.checked = true;
+            elements.productId.value = '';
+            elements.saveProductBtn.textContent = 'Salvar Produto';
+            currentState.editingId = null;
+            currentState.isEditing = false;
+        }
+
+        function renderProductsList() {
+            elements.productsList.innerHTML = '';
+            
+            products.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'item-card';
+                productCard.innerHTML = `
+                    <div>
+                        <strong>${product.name} ${product.size ? `(${product.size})` : ''}</strong>
+                        <p>${product.description}</p>
+                        <span>R$ ${product.price.toFixed(2)}</span>
+                        <small>${categories[product.category]}</small>
+                        <small style="color: ${product.available ? 'var(--success)' : 'var(--danger)'};">
+                            ${product.available ? 'Disponível' : 'Indisponível'}
+                        </small>
+                    </div>
+                    <div class="item-actions">
+                        <button class="btn btn-primary" onclick="editProduct(${product.id})">Editar</button>
+                        <button class="btn btn-danger" onclick="deleteProduct(${product.id})">Excluir</button>
+                    </div>
+                `;
+                elements.productsList.appendChild(productCard);
+            });
+        }
+
+        function renderMenu() {
+            elements.menuContainer.innerHTML = '';
+            
+            const productsByCategory = {};
+            Object.keys(categories).forEach(category => {
+                productsByCategory[category] = products.filter(p => p.category === category);
+            });
+            
+            Object.entries(categories).forEach(([categoryId, categoryName]) => {
+                const categoryProducts = productsByCategory[categoryId];
+                if (categoryProducts.length === 0) return;
+                
+                const categorySection = document.createElement('section');
+                categorySection.className = 'menu-category';
+                categorySection.innerHTML = `
+                    <h2 class="category-title">${categoryName}</h2>
+                    <div class="menu-items" id="${categoryId}-items"></div>
+                `;
+                
+                const itemsContainer = categorySection.querySelector(`#${categoryId}-items`);
+                
+                categoryProducts.forEach(product => {
+                    const itemElement = document.createElement('div');
+                    itemElement.className = `menu-item ${product.available ? '' : 'unavailable-item'}`;
+                    itemElement.innerHTML = `
+                        <div class="item-name">${product.name} ${product.size ? `<span class="beer-size">${product.size}</span>` : ''}</div>
+                        <div class="item-description">${product.description}</div>
+                        <div class="item-price">R$ ${product.price.toFixed(2).replace('.', ',')}</div>
+                    `;
+                    itemsContainer.appendChild(itemElement);
+                });
+                
+                elements.menuContainer.appendChild(categorySection);
+            });
+        }
+
+        function showNotification(message, type = 'success') {
+            elements.notification.textContent = message;
+            elements.notification.style.backgroundColor = type === 'success' ? 'var(--success)' : 'var(--danger)';
+            elements.notification.style.display = 'block';
+            
+            setTimeout(() => {
+                elements.notification.style.display = 'none';
+            }, 3000);
+        }
+
+        window.editProduct = editProduct;
+        window.deleteProduct = deleteProduct;
+    </script>
+</body>
+</html>
